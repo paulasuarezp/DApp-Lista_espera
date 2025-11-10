@@ -1,16 +1,36 @@
-# React + Vite
+# DApp Lista de Espera
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto está compuesto por dos partes principales que trabajan conjuntamente para gestionar una **lista de espera descentralizada** mediante tecnología blockchain.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+## 📄 1. Contrato Inteligente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Lenguaje:** Solidity  
+- **Ubicación:** `src/contract`  
 
-## Expanding the ESLint configuration
+El sistema incluye dos contratos principales:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **`TokenEspera.sol`** → define el token ERC-20 utilizado dentro de la DApp.  
+- **`ListaEsperaContract.sol`** → implementa la lógica de la lista de espera, permitiendo registrar, eliminar y administrar usuarios.
+
+
+
+
+## 💻 2. Aplicación Web (DApp)
+
+- **Ubicación:** raíz del proyecto (`src/`)  
+- **Framework:** React  
+- **Integración Web3:** `ethers.js`  
+
+La interfaz permite a los usuarios:
+
+- Consultar su saldo de **tokens de espera (TESP)**.  
+- Comprar tokens directamente desde la aplicación.  
+- Apuntarse o salir de la lista de espera.  
+- Los administradores pueden extraer usuarios o retirar el balance del contrato.
+
+La aplicación gestiona la conexión con el contrato a través de un contexto global (`ContractContext`), que centraliza el acceso al contrato inteligente y a la cuenta conectada del usuario.
+
+
+
