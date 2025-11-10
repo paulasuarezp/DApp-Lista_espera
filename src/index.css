@@ -1,0 +1,13 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(120deg, #ffffff, #eaedec, #b2f7ef);
+  background-size: 200% 200%;
+  animation: gradientMove 12s cubic-bezier(0, 0.54, 0.53, 0.68) infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

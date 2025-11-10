@@ -1,0 +1,5 @@
+deploying TokenEspera
+address tokenContract: 0x10B5DB7C12dA6824bA2734b7044d901744d98a05
+deploying ListaEsperaContract
+address systemContract: 0x2136F721AF4A5f401B9b093d98b660D2A86da5a2
+pass admin role
